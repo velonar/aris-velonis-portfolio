@@ -40,23 +40,46 @@ git push -u origin main
 4. Πάτησε **Save and Deploy**. Άνοιξε το ακριβές URL που θα εμφανίσει η Cloudflare και σημείωσε το όνομα που τελειώνει σε `.pages.dev`. Το όνομα εξαρτάται από τη διαθεσιμότητα.
 5. Πριν πειράξεις DNS, έλεγξε στο προσωρινό URL το μενού, το Grid και το Index, το βίντεο με αγγλικούς υπότιτλους και τη λήψη του PDF από το Contact. Στις σελίδες 2 και 9 του PDF πρέπει να υπάρχει το μαύρο και μπλε λογότυπο του The Names We Pass.
 
-## 3. Σύνδεσε το δικό σου domain
+## 3. Σύνδεσε το arisvelonis.com από το Papaki
 
-Το `example.com` παρακάτω είναι παράδειγμα. Χρησιμοποίησε το πλήρες domain που αγόρασες. Οι δύο επιλογές διαφέρουν στο ποιος θα διαχειρίζεται τα DNS. [Οδηγός προσαρμοσμένων domain του Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+Και οι δύο διευθύνσεις θα ανοίγουν το ίδιο portfolio. Το `https://arisvelonis.com/` είναι η κύρια διεύθυνση στα πεδία `canonical` και `og:url` της σελίδας. Το `https://www.arisvelonis.com/` θα λειτουργεί επίσης. Η ανανέωση του domain παραμένει στο Papaki.
 
-### Επιλογή Α · Θέλεις και example.com και www.example.com
+### Πριν αλλάξεις nameservers
 
-1. Στον ίδιο λογαριασμό Cloudflare που έχει το Pages project, άνοιξε **Onboard a domain**. Πρόσθεσε το domain χωρίς `https://`, `www` ή διαδρομή και επίλεξε **Free**. Αν είναι ήδη ενεργό στο ίδιο Cloudflare account, πήγαινε στο βήμα 4.
-2. Φύλαξε αντίγραφο των προηγούμενων DNS και nameservers πριν κάνεις αλλαγές. Έλεγξε τι βρήκε η αυτόματη σάρωση και συμπλήρωσε ό,τι λείπει. Για email διατήρησε MX, SPF, DKIM, DMARC και τις εγγραφές επαλήθευσης του παρόχου. Αν υπάρχει ενεργό DNSSEC, ακολούθησε τα βήματα απενεργοποίησης στον καταχωρητή πριν αλλάξεις nameservers. Δες τον [επίσημο οδηγό αλλαγής nameservers](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/).
-3. Στον καταχωρητή όπου αγόρασες το domain αντικατάστησε τους nameservers με **τους δύο συγκεκριμένους** που σου έδωσε η Cloudflare. Η αγορά και η ανανέωση παραμένουν στον καταχωρητή. Περίμενε η ζώνη να γίνει **Active**. Αν είχες DNSSEC, ενεργοποίησέ το ξανά ακολουθώντας τις οδηγίες της Cloudflare για τη νέα ζώνη.
-4. Στο **Workers & Pages → το project σου → Custom domains → Set up a custom domain** βάλε πρώτα το `example.com`. Πάτησε **Continue** και επιβεβαίωσε την εγγραφή DNS που προτείνει το Pages. Επανάλαβε για `www.example.com`. Αν εμφανιστεί σύγκρουση με υπάρχουσα εγγραφή, έλεγξε αν αφορά παλιά σελίδα στάθμευσης του καταχωρητή πριν την αντικαταστήσεις. Μην αφαιρέσεις εγγραφές email ή άλλων υπηρεσιών.
-5. Περίμενε την ενεργοποίηση και των δύο ονομάτων και του πιστοποιητικού HTTPS. Άνοιξε και τις δύο διευθύνσεις σε ιδιωτικό παράθυρο. Έλεγξε και το email αν το χρησιμοποιείς.
+- Άνοιξε πρώτα το προσωρινό site στο `.pages.dev` από το βήμα 2 και επιβεβαίωσε ότι λειτουργεί.
+- **Δωρεάν email Papaki** — Η αλλαγή nameservers απενεργοποιεί τη συγκεκριμένη υπηρεσία και τα μηνύματα διαγράφονται οριστικά εντός 7 ημερών. Αν έχεις κάτι που χρειάζεσαι, αποθήκευσέ το πριν από την αλλαγή. Η αντιγραφή των εγγραφών MX δεν διατηρεί τη δωρεάν υπηρεσία. Το Gmail που εμφανίζεται στο Contact λειτουργεί ανεξάρτητα. [Προειδοποίηση του Papaki](https://support.papaki.com/help/pos-eisago-nameservers-sto-domain-moy/)
+- Από το [Papaki Control Panel](https://controlpanel.papaki.com/) επίλεξε **arisvelonis.com → Domain & DNS → Διαμόρφωση DNS → Επεξεργασία ζώνης DNS** και κράτησε αντίγραφο CSV εκτός αποθετηρίου. [Οδηγίες εξαγωγής DNS](https://support.papaki.com/help/pws-diaxeirizomai-tis-dns-eggrafes-mou/)
 
-### Επιλογή Β · Θέλεις μόνο www και τα DNS μένουν εκεί που είναι
+### Στο Cloudflare
 
-1. Στο Pages project, από **Custom domains → Set up a custom domain**, πρόσθεσε πρώτα το `www.example.com` και πάτησε **Continue**.
-2. Στον σημερινό πάροχο DNS πρόσθεσε **CNAME** με όνομα `www` και στόχο το πραγματικό `όνομα-project.pages.dev` του βήματος 2, χωρίς πρωτόκολλο και χωρίς κάθετο. Στο ίδιο όνομα δεν πρέπει να υπάρχει ανταγωνιστική εγγραφή. Ακολούθησε την επιβεβαίωση του Pages.
-3. Έλεγξε το `https://www.example.com` μόλις γίνει Active. Το σκέτο domain δεν καλύπτεται από το CNAME του www. Για να φιλοξενήσεις και το σκέτο domain στο Pages, χρησιμοποίησε την επιλογή Α.
+1. Στον ίδιο [λογαριασμό Cloudflare](https://dash.cloudflare.com/) που περιέχει το Pages project, πάτησε **Onboard a domain**. Πρόσθεσε μόνο το `arisvelonis.com`, επίλεξε την αυτόματη σάρωση και το πλάνο **Free**. Αν η ζώνη υπάρχει ήδη, άνοιξε το **Overview**.
+2. Σύγκρινε τα αποτελέσματα με τις εγγραφές του Papaki. Διατήρησε όσες αφορούν άλλες υπηρεσίες που χρησιμοποιείς. Η σάρωση ενδέχεται να παραλείψει εγγραφές.
+3. Αντέγραψε τους **δύο nameservers** που εμφανίζονται για το `arisvelonis.com`. Ο καθένας τελειώνει σε `.ns.cloudflare.com`. Η διεύθυνση `.pages.dev` χρησιμοποιείται μόνο για την προεπισκόπηση σε αυτό το βήμα. [Οδηγός Cloudflare για τη ρύθμιση DNS](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
+
+### Στο Papaki
+
+1. Στο [Papaki Control Panel](https://controlpanel.papaki.com/) επίλεξε **Τα προϊόντα μου → arisvelonis.com → Domains & DNS**. Έλεγξε το **DNSSEC Key Manager**. Στον δημόσιο έλεγχο της 14/12/2026 δεν βρέθηκε εγγραφή DS. Αν έχει ενεργοποιηθεί στο μεταξύ το DNSSEC, απενεργοποίησέ το στον καταχωρητή και περίμενε να αφαιρεθεί η παλιά DS πριν αλλάξεις nameservers.
+2. Πάτησε **Διαμόρφωση DNS → Διαχείριση nameservers → Συνέχεια**. Στην **Τρέχουσα διαμόρφωση** αντικατάστησε τα `dns1.papaki.gr` και `dns2.papaki.gr` με το ζεύγος από το Cloudflare, ένα όνομα ανά πεδίο. Άφησε μόνο τους δύο νέους nameservers. Στο παλιό panel θα βρεις το πεδίο **Nameservers** ανοίγοντας το domain.
+3. Αν η φόρμα ζητήσει υποχρεωτικά IP, δες την ενότητα για την εξωτερική υπηρεσία DNS στις [οδηγίες του Papaki](https://support.papaki.com/help/pos-eisago-nameservers-sto-domain-moy/). Η IP της προηγούμενης ιστοσελίδας δεν είναι IP nameserver.
+4. Έλεγξε τις τιμές και πάτησε **Αποθήκευση**. Επέστρεψε στο Cloudflare και περίμενε μέχρι το `arisvelonis.com` να γίνει **Active**. Η ενημέρωση ενδέχεται να χρειαστεί έως 48 ώρες. Αν χρησιμοποιούσες DNSSEC, ενεργοποίησέ το ξανά με τα στοιχεία της νέας ζώνης αφού ενεργοποιηθεί.
+
+### Σύνδεσε και τις δύο διευθύνσεις στο Pages
+
+1. Στο Cloudflare άνοιξε **Workers & Pages → το project του portfolio → Custom domains → Set up a custom domain**.
+2. Γράψε `arisvelonis.com`, πάτησε **Continue** και επιβεβαίωσε την εγγραφή DNS που προτείνει το Pages.
+3. Επανάλαβε το ίδιο βήμα για `www.arisvelonis.com`. Χρειάζονται δύο ξεχωριστές προσθήκες στο [Custom domains του Pages](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+4. Αν υπάρχει σύγκρουση DNS, σύγκρινε τις εγγραφές με τον παρακάτω πίνακα. Εφόσον αφορούν την προηγούμενη σελίδα, αντικατάστησε μόνο την αντίστοιχη εγγραφή στο Cloudflare με εκείνη που προτείνει το Pages. Μην αντιγράψεις αυτές τις παλιές τιμές στο Pages.
+
+| Όνομα | Εγγραφή που βρέθηκε στις 14/12/2026 | Προηγούμενη τιμή |
+| --- | --- | --- |
+| `arisvelonis.com` | A | `195.110.124.140` |
+| `www.arisvelonis.com` | CNAME | `arisvelonis.com` |
+
+### Τελικός έλεγχος
+
+- Περίμενε να εμφανιστεί **Active** δίπλα και στα δύο ονόματα στο Pages.
+- Σε ιδιωτικό παράθυρο άνοιξε [arisvelonis.com](https://arisvelonis.com/) και [www.arisvelonis.com](https://www.arisvelonis.com/). Επιβεβαίωσε ότι και οι δύο διευθύνσεις φορτώνουν το portfolio μέσω HTTPS χωρίς προειδοποίηση πιστοποιητικού.
+- Άνοιξε το [The Names We Pass](https://arisvelonis.com/#projects/the-names-we-pass), έλεγξε το λογότυπο και τους υπότιτλους και κατέβασε το PDF από το [Contact](https://www.arisvelonis.com/#contact).
 
 ## 4. Μελλοντικές αλλαγές
 
