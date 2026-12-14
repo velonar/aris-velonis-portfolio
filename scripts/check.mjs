@@ -45,11 +45,16 @@ for (const path of ['index.html','404.html','site.js']) {
 }
 for (const [,url] of read('style.css').matchAll(/url\(['"]?([^)'"]+)['"]?\)/g)) local(url);
 const projects = runInNewContext(read('projects.js') + '\nprojects', {}, {timeout: 1000});
-assert(projects.length > 0);
+assert.equal(projects[0]?.slug, 'the-names-we-pass', 'The documentary series leads the portfolio');
+assert(index.includes('href="#projects/' + projects[0].slug + '"'), 'Home must link to the featured project');
+assert(projects[0].film && projects[0].summary, 'Featured film or summary missing');
 const slugs = new Set();
 for (const project of projects) {
   assert(/^[a-z0-9-]+$/.test(project.slug) && !slugs.has(project.slug), 'Invalid or repeated project ' + project.slug);
   slugs.add(project.slug);
+  for (const group of project.groups) {
+    if (group.captions) assert.equal(group.images.length, group.captions.length, 'Caption count mismatch');
+  }
   for (const [file, alt, width, height] of [project.cover, ...project.groups.flatMap(g => g.images)]) {
     assert(alt && width > 0 && height > 0, 'Missing image metadata: ' + file);
     local('assets/' + file);

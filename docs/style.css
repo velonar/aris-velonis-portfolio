@@ -44,21 +44,43 @@ nav a[aria-current]::after,.modes button[aria-pressed=true]::after { transform:s
   nav a:hover::after,.modes button:hover::after { transform:scaleX(1) }
   .line:hover { text-decoration-color:transparent }
 }
-/* Cover. The hand and the circle share the same point of contact at every size. */
-.cover { overflow:hidden; position: relative; --stage: clamp(27.5vw,calc(91svh - var(--bar) - 19.2vw),39vw) }
-.title-row { container-type:inline-size; position:relative; z-index:2; height:19.2vw; margin:0 var(--edge); display:flex; justify-content:space-between; align-items:flex-end; padding-bottom:1.9vw }
 h1,h2 { line-height:.97; letter-spacing:-.06em }
-#cover-title { font-size:18.2vw; font-size:19.45cqw; font-weight:700; letter-spacing:-.049em; line-height:.773; margin-left:-.065em; white-space:nowrap; animation:arrive .78s var(--ease) both }
-#cover-title span { letter-spacing:.012em }
-.descriptor { font-size:clamp(1.05rem,1.96vw,3rem); line-height:1.055; letter-spacing:-.047em; padding-bottom:.02em; font-weight:500; text-align:right; animation: arrive .9s var(--ease) both }
+/* Opening film and its paired reconstructions */
+.cover {
+  display:grid; grid-template-columns:1fr 1.08fr; grid-template-rows:1fr auto;
+  gap:1.75vw 3.2vw; margin:2.2vw var(--edge) 1vw;
+}
+.cover>* { min-width:0 }
+.opening { display:flex; flex-direction:column; align-items:start; animation:arrive .65s var(--ease) both }
+.role { display:flex; gap:.55em; align-items:center; font-size:clamp(.97rem,1.52vw,2.4rem); line-height:1.15; font-weight:500; letter-spacing:-.04em }
+.role::before { content:""; width:.62em; aspect-ratio:1; border-radius:50%; background:var(--red) }
+#cover-title { font-size:8.25vw; line-height:.88; letter-spacing:-.08em; margin:2.25vw 0 1.8vw -.048em }
+#cover-title span { color:var(--red) }
+.statement { font-size:clamp(1.05rem,1.55vw,2.6rem); letter-spacing:-.03em; line-height:1.26; max-width:38ch; text-wrap:pretty }
+.case-link { display:inline-flex; gap:.5em; align-items:center; font-size:clamp(1rem,1.34vw,2.2rem); letter-spacing:-.035em; font-weight:600; border-bottom:1.5px solid; margin:1.3em 0 0; padding:0 0 .14em; justify-self:start }
+.case-link span { font-size:1.24em; font-weight:400; line-height:1; transition:transform .28s var(--ease) }
+.case-link:hover span,.spotlight:hover .case-link span { transform:translate(.1em,-.1em) }
+.results { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:1.5vw; border-top:1px solid; padding:1.1vw 0 .3vw }
+.results div { display:flex; flex-direction:column-reverse; justify-content:end; gap:.45vw }
+.results dd { margin:0 0 0 -.046em; font-size:5.75vw; font-weight:600; letter-spacing:-.082em; line-height:.95 }
+.results dt { font-size:clamp(.86rem,1.18vw,1.825rem); letter-spacing:-.03em; font-weight:500; line-height:1.18 }
+.sequence { grid-column:2; grid-row:1/3; display:flex; flex-direction:column; min-width:0; animation:enter .8s var(--ease) both }
+.frames { display:block; min-height:0; aspect-ratio:1.19; flex:auto; position:relative; overflow:hidden; background:#28221f; touch-action:pan-y pinch-zoom }
+.pair { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr); gap:3px; background:var(--paper) }
+.pair img { object-fit:cover; width:100%; height:100%; min-width:0; min-height:0; animation:frame-in .72s var(--ease) both }
+@keyframes frame-in { from {opacity:.1; clip-path:inset(0 0 9% 0)} to {opacity:1; clip-path:inset(0)} }
+.sequence figcaption { display:flex; align-items:center; justify-content:space-between; gap:.5em; padding-top:.35vw; font-size:var(--small); font-weight:500; letter-spacing:-.035em }
+.frame-caption { display:flex; align-items:baseline; gap:1.2em; line-height:1.14 }
+#frame-count { font-variant-numeric:tabular-nums; white-space:nowrap; color:#646460 }
+.switches { display:flex; margin-right:-.45rem }
+.switches button { width:clamp(2.75rem,3.8vw,4.5rem); height:clamp(2.75rem,3.5vw,4.2rem); display:grid; place-items:center }
+.switches svg { width:60%; height:auto; fill:none; stroke:currentColor; stroke-width:2 }
+.switches button:hover { color:var(--red) }
 .scene { width:100%; overflow:hidden; position:relative; pointer-events:none; user-select:none }
-.cover .scene { height:var(--stage) }
 .orbit,.figure { position:absolute; will-change:transform }
 .orbit { border-radius:50%; aspect-ratio:1; transform:translate3d(var(--move-x,0),var(--move-y,0),0) }
 .sun { width:100%; height:100%; border-radius:inherit; animation:bloom 1.12s var(--ease) both; background:var(--red) }
-.cover .orbit { width:min(32vw,calc(var(--stage) * .89)); left:calc(59.3vw - min(32vw,calc(var(--stage) * .89)) * .122); top:calc(51% - min(16vw,calc(var(--stage) * .445))) }
 .figure { max-width:none; transform:translate3d(var(--hand-x,0),var(--hand-y,0),0); animation:print-in 1.1s var(--ease) }
-.cover .figure { width:106vw; left:-11.65vw; top:-.1vw }
 @keyframes arrive { from { opacity:0; translate:0 .22em } to { opacity:1; translate:0 0 } }
 @keyframes bloom { from { transform:scale(.38) } to { transform:scale(1) } }
 @keyframes print-in { from { opacity:.15; translate:-3vw 2vw } to { opacity:1; translate:0 0 } }
@@ -182,9 +204,6 @@ html:has(dialog[open]) { overflow:hidden }
   .bio { grid-template-columns:25% 1fr }
   .metadata { flex-direction:column; gap:0 }
   .actions { column-gap:1.1em }
-  .cover { --stage:39vw }
-  .title-row { padding-bottom:2vw }
-  .descriptor { font-size:2.13vw }
   .modes,nav { gap:2.8vw }
   .work-head { padding:3vw 0 2vw }
   .tile .kind,.field,footer { font-size:.91rem }
@@ -196,13 +215,6 @@ html:has(dialog[open]) { overflow:hidden }
   nav { gap:3.1vw; font-weight:500 }
   nav a,.modes button { padding:.85em 0 }
   nav a::after,.modes button::after { bottom:.61em }
-  .cover { --stage:clamp(59vw,46svh,73vw) }
-  .title-row { display:block; height:auto; padding:6vw 0 0 }
-  #cover-title { font-size:24.4vw; font-size:26.6cqw; line-height:.84; margin-left:-.06em }
-  .descriptor { display:flex; justify-content:space-between; text-align:left; font-size:clamp(.97rem,3.8vw,1.3rem); margin:4.6vw 0 0; letter-spacing:-.04em }
-  .cover .scene { margin-top:5vw }
-  .cover .orbit { width:37vw; left:58vw; top:7.3vw }
-  .cover .figure { width:125vw; left:-15.3vw; top:3vw }
   .work-head { padding:6vw 0 4vw }
   .work-head h2 { font-size:clamp(2rem,8vw,3rem) }
   .modes { font-size:1rem; gap:4vw }
@@ -259,7 +271,6 @@ html:has(dialog[open]) { overflow:hidden }
   nav { gap:2.5vw; font-size:.82rem }
   .brand { font-size:1.1rem }
   .actions { column-gap:.95em; font-size:.85rem }
-  .descriptor { font-size:.89rem }
   .work-head h2 { font-size:1.8rem }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -307,9 +318,6 @@ html:has(dialog[open]) { overflow:hidden }
   .index .tile strong { align-self:end }
   .index .tile .field { margin-top:.25em }
 }
-@media (min-width:951px) {
-  .cover { --stage:clamp(27.5vw,calc(87svh - var(--bar) - 19.2vw),39vw) }
-}
 .bio .social,.contact-copy .social { font-weight:500; font-size:var(--small); margin-top:1.55em; line-height:1.5 }
 .social a { margin-left:.55em }
 @media (min-width:701px) {
@@ -319,4 +327,83 @@ html:has(dialog[open]) { overflow:hidden }
   .contact-copy .social { font-size:.875rem }
   #contact .orbit { left:7.8vw }
   .actions { max-width:32vw }
+}
+/* One featured case study, then the smaller design portfolio. */
+#projects { margin-top:3.6vw }
+.work-head { border-top:1px solid }
+#mast:has(nav a[href="#projects"][aria-current]) + main .work-head { border-color:transparent }
+.gallery:not(.index) { grid-template-columns:repeat(12,minmax(0,1fr)); gap:3.3vw var(--gap) }
+.gallery:not(.index) .tile { grid-column:span 6; min-width:0 }
+.gallery:not(.index) .tile:nth-last-child(-n+3) { grid-column:span 4 }
+.gallery:not(.index) .tile:nth-last-child(-n+3) strong { font-size:clamp(1.3rem,2.15vw,3.4rem) }
+.other-work { grid-column:1/-1; margin:1vw 0 -1.65vw; font-size:clamp(1.65rem,3.15vw,5rem); line-height:1; letter-spacing:-.06em; border-top:1px solid; padding-top:1.6vw }
+.index .other-work,.index .summary,.index .case-link { display:none }
+.gallery:not(.index) .spotlight {
+  grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr auto auto auto auto 1fr; align-items:start; gap:0 var(--gap);
+}
+.gallery:not(.index) .spotlight .thumb { margin:0; aspect-ratio:1.62; grid-area:1/1/-1/2; align-self:stretch; position:relative; height:auto }
+.gallery:not(.index) .spotlight .thumb img { position:absolute; inset:0; height:100%; width:100%; padding:4.7vw 12% }
+.gallery:not(.index) .spotlight strong { grid-area:3/2; font-size:4.75vw; line-height:1; letter-spacing:-.067em; margin:1.5vw 0 1vw -.046em }
+.gallery:not(.index) .spotlight .field { grid-area:2/2; font-weight:600; margin:0 }
+.gallery:not(.index) .spotlight .kind { grid-area:2/2; justify-self:end }
+.gallery:not(.index) .spotlight .summary { grid-area:4/2; max-width:36ch; text-wrap:pretty }
+.gallery:not(.index) .spotlight .case-link { grid-area:5/2 }
+.index .spotlight strong::before { content:""; display:inline-block; width:.28em; aspect-ratio:1; border-radius:50%; background:var(--red); margin-right:.26em; vertical-align:.2em }
+.index .spotlight strong { font-size:clamp(1.7rem,3.5vw,5rem) }
+.brief .results { margin:0 0 1.5em }
+.brief .results dd { font-size:4.45vw }
+[data-project="the-names-we-pass"] .brief h1 { margin-block:2.2vw 1.5vw }
+[data-project="the-names-we-pass"] .brief h2 { margin-bottom:1.3em }
+@media (min-width:701px) and (max-width:1000px) {
+  .cover { grid-template-columns:1fr 1fr; margin-top:3vw; row-gap:3vw }
+  .results dt { font-size:.86rem }
+  .sequence figcaption { font-size:.88rem }
+  .frame-caption { gap:.7em }
+  .gallery:not(.index) .spotlight .thumb { aspect-ratio:auto; min-height:35vw }
+  .gallery:not(.index) .spotlight .thumb img { padding:5vw 19% }
+  .gallery:not(.index) .tile:nth-last-child(-n+3) { grid-template-columns:1fr }
+  .gallery:not(.index) .tile:nth-last-child(-n+3) .kind { grid-row:4; margin-top:.15em; color:#595956 }
+  .index .spotlight strong { font-size:3.2vw }
+  .brief .results dt { font-size:.8rem }
+}
+@media (max-width:700px) {
+  .cover { margin-top:5vw; display:flex; flex-direction:column; gap:5.8vw }
+  .role { font-size:clamp(.94rem,3.95vw,1.4rem) }
+  #cover-title { font-size:17.2vw; margin-block:6vw 4.6vw }
+  .statement { max-width:44ch; font-size:clamp(1.05rem,4.45vw,1.45rem) }
+  .case-link { margin-top:1em }
+  .results,.brief .results { padding:3.3vw 0 0; gap:3vw }
+  .results dd,.brief .results dd { font-size:12vw }
+  .results dt { font-size:clamp(.78rem,3.46vw,1rem) }
+  .results div { gap:1.2vw }
+  .frames { aspect-ratio:1.13; flex:none }
+  .sequence figcaption { font-size:.86rem; padding-top:1vw }
+  .frame-caption { gap:.75em }
+  .switches { margin-right:-.55rem }
+  #projects { margin-top:6vw }
+  .gallery:not(.index) { display:flex; flex-direction:column; gap:8vw }
+  .gallery:not(.index) .tile:nth-last-child(-n+3) strong { font-size:clamp(1.55rem,6.6vw,2.35rem) }
+  .gallery:not(.index) .spotlight { grid-template-columns:1fr auto; grid-template-rows:auto auto auto auto auto; row-gap:3vw }
+  .gallery:not(.index) .spotlight .thumb { grid-area:1/1/2/-1; aspect-ratio:1.32 }
+  .gallery:not(.index) .spotlight .thumb img { padding:10vw 0 }
+  .gallery:not(.index) .spotlight strong { grid-area:3/1/4/-1; font-size:9.1vw; margin-block:0 }
+  .gallery:not(.index) .spotlight .field { grid-area:2/1 }
+  .gallery:not(.index) .spotlight .kind { grid-area:2/2; max-width:none }
+  .gallery:not(.index) .spotlight .summary { grid-area:4/1/5/-1 }
+  .gallery:not(.index) .spotlight .case-link { grid-area:5/1/6/-1; margin-top:0 }
+  .other-work { padding-top:5vw; margin:2vw 0 -3vw }
+  .index .spotlight strong::before { width:.34em; margin-right:.26em }
+  [data-project="the-names-we-pass"] .brief h1 { margin-block:5vw }
+  .brief .results { order:0; margin-bottom:5vw }
+
+}
+
+.reconstructions h3 { margin:.8em 0 .4em; font-size:clamp(1.25rem,1.96vw,3rem); line-height:1.05; letter-spacing:-.05em }
+.reconstructions p { font-size:clamp(1rem,1.32vw,2rem); line-height:1.32; max-width:38ch; text-wrap:pretty }
+@media (max-width:700px) {
+  .images.reconstructions { grid-template-columns:1fr; gap:7vw }
+  .reconstructions figure { display:grid; grid-template-columns:40% 1fr; align-items:start; gap:4vw }
+  .reconstructions h3 { margin-top:0 }
+  .reconstructions p { font-size:clamp(.955rem,3.8vw,1.15rem) }
 }

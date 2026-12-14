@@ -1,6 +1,34 @@
 // The first image introduces a project. Subsequent groups follow the design process.
 const projects = [
   {
+    slug: "the-names-we-pass", name: "The Names We Pass", field: "AI filmmaking", independent: true,
+    byline: "Co-founder, AI film director and editor", format: "Short documentaries for Instagram, Facebook and TikTok",
+    cover: ["the-names-we-pass.svg", "The Names We Pass wordmark in black and blue", 340, 434],
+    summary: "Our series reached 50,000 followers organically in 90 days. See how I used AI to tell the story of the White Tower through two people climbing the same stairs.",
+    text: [
+      "We pass the same street signs every day. How often do we stop to ask whose names they carry? That question led us to create a documentary series about the people and events behind familiar places.",
+      "I lead visual production from the first storyboard to the final cut. I use generative AI to reconstruct scenes from real events, drawing on period photographs for the architecture, clothing and faces."
+    ],
+    film: {
+      title: "One staircase, two eras",
+      copy: "The White Tower opens on a prisoner climbing a dark staircase. I cut to a visitor climbing those same steps today. In both shots I kept the camera low and the climber’s hand against the wall. The change from bare feet to trainers tells you how much time has passed before the narrator even names the tower.",
+      link: "https://www.instagram.com/the_names_we_pass/"
+    },
+    groups: [
+      { title: "Reconstructing the White Tower", layout: "episodes reconstructions",
+        body: "I start with the voiceover and sketch out the shots it needs. Historical photographs help me decide what belongs in each frame. These three AI reconstructions show how the story moves from the building of the tower to the view from its roof.",
+        captions: [
+          ["Establish the setting", "I wanted the tower to feel unfinished. Scaffolding breaks up its familiar outline, and the workers at the base give the stonework a human scale."],
+          ["Keep the landmark recognisable", "I keep the proportions of the tower consistent as I change the streets, gardens and traffic around it. Those details place the viewer in a different era."],
+          ["Cut to the narration", "As the narrator mentions the view, I cut from the close framing of the staircase to open water. For the first time, we see what the visitor climbed all those steps to see."]
+        ],
+        images: [["tower-construction.webp", "AI reconstruction of the tower under construction beside the sea", 840, 1493], ["tower-gardens.webp", "AI reconstruction of the White Tower overlooking the waterfront gardens", 840, 1493], ["tower-view.webp", "AI reconstruction of a visitor looking out from the tower towards the sea", 840, 1493]] },
+      { title: "Episode covers", layout: "episodes",
+        body: "I placed the white serif titles at the same height on every cover. A face, a monument or a street can fill the frame, while the lettering holds the series together across the grid.",
+        images: [["film-tower.jpg", "The White Tower on the Thessaloniki waterfront", 1080, 1920], ["film-callas.jpg", "Maria Callas in front of red theatre curtains", 1080, 1920], ["film-paris.jpg", "The Champs-Élysées at sunset", 1080, 1920], ["film-poet.jpg", "Nikos Kavvadias at sea", 1080, 1920], ["film-square.jpg", "Amerikis Square in Athens", 1080, 1920], ["film-kapodistrias.jpg", "Ioannis Kapodistrias in a village square", 1080, 1920]] }
+    ]
+  },
+  {
     slug: "export-guide", name: "Export Guide", field: "Editorial design", client: true,
     byline: "Greek Ministry of the Interior", format: "Regional tour brochure, A4, 2026",
     cover: ["guide.jpg", "Three copies of the export guide with a map of northern Greece on the cover", 1740, 2028],
@@ -35,25 +63,6 @@ const projects = [
       { title: "Above the door", layout: "shop",
         body: "I chose the third wordmark and paired it with the line from the second proposal to keep the founding year alongside the name.",
         images: [["shopfront.jpg", "The illuminated wordmark on the Milanos shopfront", 1650, 824], ["wordmark.png", "Final Milanos wordmark with the line Curated Surfaces and Bath Since 1983", 2260, 754]] }
-    ]
-  },
-  {
-    slug: "the-names-we-pass", name: "The Names We Pass", field: "Film production", independent: true,
-    byline: "Short documentaries for social media", format: "Co-founder, director and editor",
-    cover: ["the-names-we-pass.svg", "The Names We Pass wordmark in black and blue", 340, 434],
-    text: [
-      "I co-founded The Names We Pass to tell the stories behind street names and city landmarks. I turn each script into a storyboard, plan the shots and direct the motion.",
-      "I use AI to recreate historical scenes, keeping the people, places and period details consistent from shot to shot. I then edit the film, sound and subtitles for a vertical screen."
-    ],
-    film: {
-      title: "The White Tower",
-      copy: "The episode opens with a climb up a dark stairway. I cut to a visitor climbing the same steps today, then opened the view out over Thessaloniki. The staircase connects two moments in the tower’s history.",
-      link: "https://www.instagram.com/the_names_we_pass/"
-    },
-    groups: [
-      { title: "Episode covers", layout: "episodes",
-        body: "I placed the white serif titles at the same height on every cover. A face, a monument or a street can fill the frame, while the lettering holds the series together across the grid.",
-        images: [["film-tower.jpg", "The White Tower on the Thessaloniki waterfront", 1080, 1920], ["film-callas.jpg", "Maria Callas in front of red theatre curtains", 1080, 1920], ["film-paris.jpg", "The Champs-Élysées at sunset", 1080, 1920], ["film-poet.jpg", "Nikos Kavvadias at sea", 1080, 1920], ["film-square.jpg", "Amerikis Square in Athens", 1080, 1920], ["film-kapodistrias.jpg", "Ioannis Kapodistrias in a village square", 1080, 1920]] }
     ]
   },
   {
