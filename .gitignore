@@ -1,0 +1,17 @@
+# Only publish the static files in dist through Cloudflare Pages.
+.DS_Store
+._*
+Thumbs.db
+.openai/
+.wrangler/
+.dev.vars*
+.env*
+*.key
+*.pem
+*.p12
+*.log
+node_modules/
+.vscode/
+.idea/
+*.zip
+*.tar.gz
