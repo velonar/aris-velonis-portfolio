@@ -66,7 +66,7 @@ git push -u origin main
 
 ```sh
 node scripts/check.mjs
-python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+python3 scripts/preview.py
 ```
 
 Άνοιξε το [τοπικό site](http://127.0.0.1:8080/) και σταμάτησε την προεπισκόπηση με **Ctrl+C**. Στο GitHub Desktop έλεγξε τις αλλαγές, γράψε μια σύντομη περιγραφή, πάτησε **Commit to main** και **Push origin**. Η Cloudflare ξεκινά αυτόματα νέο deployment.
