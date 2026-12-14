@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aris Velonis">
+  <rect width="64" height="64" rx="8" fill="#111110"/>
+  <path fill="#f6f5f1" fill-rule="evenodd" d="M3 52 15 12H24L36 52H25.8L24.1 45.33H14.6L12.9 52ZM15.85 37H22.8L19.35 23.1Z"/>
+  <path fill="#fa3d19" d="M28 12H38.5L44.7 38.22 51 12H61L49 52H40Z"/>
+</svg>

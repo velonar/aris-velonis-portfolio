@@ -15,7 +15,7 @@ function inspect(dir = '') {
     assert(!entry.isSymbolicLink() && (name === '.nojekyll' || !entry.name.startsWith('.')), 'Unexpected entry ' + name);
     if (entry.isDirectory()) { inspect(name + '/'); continue; }
     assert(entry.isFile());
-    assert(/^(?:CNAME|\.nojekyll|[\w/-]+\.(?:txt|html|js|css|svg|vtt|png|jpg|webp|mp4|pdf))$/.test(name), 'Unexpected file ' + name);
+    assert(/^(?:CNAME|\.nojekyll|favicon\.ico|[\w/-]+\.(?:txt|html|js|css|svg|vtt|png|jpg|webp|mp4|pdf))$/.test(name), 'Unexpected file ' + name);
     const size = statSync(join(docs, name)).size;
     if (name === '.nojekyll') assert.equal(size, 0, 'Keep docs/.nojekyll empty');
     else assert(size > 0 && size <= 100 * 1024 * 1024, 'File empty or larger than 100 MiB: ' + name);

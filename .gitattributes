@@ -9,6 +9,7 @@
 CNAME text eol=lf
 *.py text eol=lf
 *.png binary
+*.ico binary
 *.jpg binary
 *.mp4 binary
 *.pdf binary
