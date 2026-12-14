@@ -6,7 +6,8 @@
 *.md text eol=lf
 *.vtt text eol=lf
 *.svg text eol=lf
-_headers text eol=lf
+CNAME text eol=lf
+*.py text eol=lf
 *.png binary
 *.jpg binary
 *.mp4 binary

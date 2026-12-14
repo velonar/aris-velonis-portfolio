@@ -1,9 +1,8 @@
-# Only publish the static files in dist through Cloudflare Pages.
+# GitHub Pages serves docs/ from main. Keep local settings and private files out of Git.
 .DS_Store
 ._*
 Thumbs.db
 .openai/
-.wrangler/
 .dev.vars*
 .env*
 *.key
@@ -15,3 +14,6 @@ node_modules/
 .idea/
 *.zip
 *.tar.gz
+*.csv
+__pycache__/
+*.pyc

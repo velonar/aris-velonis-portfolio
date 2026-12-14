@@ -3,9 +3,8 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1] / "dist"
+ROOT = Path(__file__).resolve().parents[1] / "docs"
 
 
 class PortfolioHandler(SimpleHTTPRequestHandler):
@@ -20,12 +19,6 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(404)
         return None
-
-    def send_head(self):
-        if urlsplit(self.path).path == "/_headers":
-            self.send_error(404)
-            return None
-        return super().send_head()
 
     def send_error(self, code, message=None, explain=None):
         if code != 404:

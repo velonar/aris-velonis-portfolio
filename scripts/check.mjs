@@ -1,4 +1,4 @@
-// Optional preflight for the static Pages deployment. No dependencies or network calls.
+// Optional preflight for GitHub Pages. No dependencies or network calls.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -6,26 +6,33 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
-const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-const read = path => readFileSync(join(dist, path), 'utf8');
+const docs = fileURLToPath(new URL('../docs/', import.meta.url));
+const read = path => readFileSync(join(docs, path), 'utf8');
 const inventory = new Map();
 function inspect(dir = '') {
-  for (const entry of readdirSync(join(dist, dir), {withFileTypes: true})) {
+  for (const entry of readdirSync(join(docs, dir), {withFileTypes: true})) {
     const name = dir + entry.name;
-    assert(!entry.isSymbolicLink() && !entry.name.startsWith('.'), 'Unexpected entry ' + name);
+    assert(!entry.isSymbolicLink() && (name === '.nojekyll' || !entry.name.startsWith('.')), 'Unexpected entry ' + name);
     if (entry.isDirectory()) { inspect(name + '/'); continue; }
     assert(entry.isFile());
-    assert(/^(?:_headers|[\w/-]+\.(?:txt|html|js|css|svg|vtt|png|jpg|webp|mp4|pdf))$/.test(name), 'Unexpected file ' + name);
-    assert(!name.endsWith('_worker.js'), 'A Worker is not part of this deployment');
-    const size = statSync(join(dist, name)).size;
-    assert(size > 0 && size <= 25 * 1024 * 1024, 'File empty or larger than 25 MiB: ' + name);
+    assert(/^(?:CNAME|\.nojekyll|[\w/-]+\.(?:txt|html|js|css|svg|vtt|png|jpg|webp|mp4|pdf))$/.test(name), 'Unexpected file ' + name);
+    const size = statSync(join(docs, name)).size;
+    if (name === '.nojekyll') assert.equal(size, 0, 'Keep docs/.nojekyll empty');
+    else assert(size > 0 && size <= 100 * 1024 * 1024, 'File empty or larger than 100 MiB: ' + name);
     inventory.set(name, size);
-    if (name.endsWith('.js')) execFileSync(process.execPath, ['--check', join(dist, name)]);
+    if (name.endsWith('.js')) execFileSync(process.execPath, ['--check', join(docs, name)]);
   }
 }
 inspect();
-assert(inventory.size <= 20000, 'Exceeded Pages Free file limit');
-const refs = new Set(['index.html', '404.html', 'robots.txt', '_headers']);
+const total = [...inventory.values()].reduce((a,b) => a+b, 0);
+assert(total <= 1_000_000_000, 'Site exceeds 1 GB');
+const domain = 'arisvelonis.com';
+assert.equal(read('CNAME').trim(), domain, 'CNAME must contain just the production hostname');
+const index = read('index.html');
+const origin = 'https://' + domain + '/';
+assert(index.includes('rel="canonical" href="' + origin + '"'), 'Canonical URL mismatch');
+assert(index.includes('property="og:url" content="' + origin + '"'), 'Open Graph URL mismatch');
+const refs = new Set(['index.html', '404.html', 'robots.txt', 'CNAME', '.nojekyll']);
 function local(url) {
   if (/^(#|https:\/\/|mailto:)/.test(url)) return;
   const path = url.split(/[?#]/)[0].replace(/^\/+/, '') || 'index.html';
@@ -51,13 +58,15 @@ for (const project of projects) {
 for (const [_,slug] of read('index.html').matchAll(/href="#projects\/([^"]+)"/g)) assert(slugs.has(slug), 'Missing project ' + slug);
 for (const url of refs) assert(inventory.has(url), 'Missing file or wrong letter case: ' + url);
 for (const file of inventory.keys()) assert(refs.has(file), 'Unused file: ' + file);
-const pdf = read('index.html').match(/href="([^"]+\.pdf)" download/)[1];
-assert(read('_headers').includes('/' + pdf + '\n'), 'Check the PDF download path in _headers');
-const bytes = readFileSync(join(dist,pdf));
+const downloads = [...index.matchAll(/href="([^"]+\.pdf)" download/g)];
+assert.equal(downloads.length, 1, 'Expected one portfolio download');
+const pdf = downloads[0][1];
+assert(inventory.has(pdf), 'Missing PDF download');
+const bytes = readFileSync(join(docs,pdf));
 assert(bytes.subarray(0,5).toString() === '%PDF-' && bytes.subarray(-128).includes('%%EOF'), 'Invalid PDF');
 assert(read('assets/white-tower-en.vtt').startsWith('WEBVTT'));
-assert(readFileSync(join(dist,'assets/white-tower.mp4')).subarray(4,8).toString() === 'ftyp');
+assert(readFileSync(join(docs,'assets/white-tower.mp4')).subarray(4,8).toString() === 'ftyp');
 const [file,size] = [...inventory].sort((a,b) => b[1] - a[1])[0];
 const mib = v => (v/1048576).toFixed(2) + ' MiB';
-console.log('PASS', projects.length, 'projects,', inventory.size, 'files,', mib([...inventory.values()].reduce((a,b)=>a+b,0)));
+console.log('PASS', projects.length, 'projects,', inventory.size, 'files,', mib(total));
 console.log('Largest file:', file, mib(size));
