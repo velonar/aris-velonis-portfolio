@@ -45,7 +45,33 @@ nav a[aria-current]::after,.modes button[aria-pressed=true]::after { transform:s
   .line:hover { text-decoration-color:transparent }
 }
 h1,h2 { line-height:.97; letter-spacing:-.06em }
-/* Opening film and its paired reconstructions */
+/* The hand and the circle share the same point of contact at every size. */
+.prologue { overflow:hidden; position:relative; --stage:clamp(27.5vw,calc(92svh - var(--bar) - 21vw),39vw) }
+.title-row { position:relative; z-index:2; margin:0 var(--edge); padding:2.05vw 0 2.15vw; display:flex; justify-content:space-between; align-items:flex-end }
+#slogan { font-size:9.55vw; line-height:.88; letter-spacing:-.058em; margin-left:-.043em; white-space:nowrap; animation:arrive .78s var(--ease) both }
+.descriptor { font-size:clamp(1rem,1.96vw,3rem); line-height:1.04; letter-spacing:-.047em; padding-bottom:.25em; font-weight:500; text-align:right; animation:arrive .9s var(--ease) both }
+.descriptor a { display:inline-flex; gap:.4em; border-bottom:1px solid; margin-top:1.42em; padding-bottom:.14em; font-size:clamp(.95rem,1.34vw,2rem); letter-spacing:-.035em }
+.descriptor a span { transition:transform .28s var(--ease) }
+.descriptor a:hover span { transform:translate(.1em,-.1em) }
+.prologue .scene { height:var(--stage) }
+.prologue .orbit { width:min(32vw,calc(var(--stage) * .89)); left:calc(59.3vw - min(32vw,calc(var(--stage) * .89)) * .122); top:calc(51% - min(16vw,calc(var(--stage) * .445))) }
+.prologue .figure { width:106vw; left:-11.65vw; top:-.1vw }
+@media (max-width:950px) {
+  .prologue { --stage:39vw }
+  .descriptor { font-size:2.13vw }
+  .descriptor a { font-size:1.68vw }
+}
+@media (max-width:700px) {
+  .prologue { --stage:clamp(59vw,46svh,73vw) }
+  .title-row { display:block; padding:6vw 0 0 }
+  #slogan { font-size:12.65vw; line-height:.91 }
+  .descriptor { display:flex; align-items:end; justify-content:space-between; text-align:left; font-size:clamp(.96rem,3.8vw,1.3rem); margin:5vw 0 0; letter-spacing:-.04em }
+  .descriptor a { font-size:clamp(.85rem,3.5vw,1.1rem); margin:0 }
+  .prologue .scene { margin-top:5vw }
+  .prologue .orbit { width:37vw; left:58vw; top:7.3vw }
+  .prologue .figure { width:125vw; left:-15.3vw; top:3vw }
+}
+/* Featured film and its paired reconstructions */
 .cover {
   display:grid; grid-template-columns:1fr 1.08fr; grid-template-rows:1fr auto;
   gap:1.75vw 3.2vw; margin:2.2vw var(--edge) 1vw;

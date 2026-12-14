@@ -229,7 +229,7 @@
     copyTimer = setTimeout(()=> {copy.textContent = "Copy email";},2300);
   };
 
-  // Pointer and contact collage motion.
+  // Pointer and collage motion on Home and Contact.
   const pointer = $("#pointer"), label = pointer.firstElementChild;
   let aimX=0, aimY=0, dx=0, dy=0, scene=null, animation=0;
   function offCursor() {
@@ -262,11 +262,12 @@
   }
   function moveScene(now) {
     if (!scene || reduce.matches) return;
-    if (visibleView === "contact") {
+    if (visibleView === "contact" || scrollY < scene.parentElement.offsetHeight) {
       dx += (aimX - dx)*.07;
       dy += (aimY - dy)*.07;
       const t = now * .001;
-      const x = -(dx*3.4 + Math.sin(t*.85)*.64);
+      const direction = visibleView === "contact" ? -1 : 1;
+      const x = direction * (dx*3.4 + Math.sin(t*.85)*.64);
       const y = dy * 2.4 + Math.cos(t*1.15)*.64;
       scene.style.setProperty("--move-x", x.toFixed(3) + "vw");
       scene.style.setProperty("--move-y", y.toFixed(3) + "vw");
