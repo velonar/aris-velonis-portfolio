@@ -85,7 +85,7 @@ h1,h2 { line-height:.97; letter-spacing:-.06em }
 .statement { font-size:clamp(1.05rem,1.55vw,2.6rem); letter-spacing:-.03em; line-height:1.26; max-width:38ch; text-wrap:pretty }
 .case-link { display:inline-flex; gap:.5em; align-items:center; font-size:clamp(1rem,1.34vw,2.2rem); letter-spacing:-.035em; font-weight:600; border-bottom:1.5px solid; margin:1.3em 0 0; padding:0 0 .14em; justify-self:start }
 .case-link span { font-size:1.24em; font-weight:400; line-height:1; transition:transform .28s var(--ease) }
-.case-link:hover span,.spotlight:hover .case-link span { transform:translate(.1em,-.1em) }
+.case-link:hover span { transform:translate(.1em,-.1em) }
 .results { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:1.5vw; border-top:1px solid; padding:1.1vw 0 .3vw }
 .results div { display:flex; flex-direction:column-reverse; justify-content:end; gap:.45vw }
 .results dd { margin:0 0 0 -.046em; font-size:5.75vw; font-weight:600; letter-spacing:-.082em; line-height:.95 }
@@ -113,7 +113,7 @@ h1,h2 { line-height:.97; letter-spacing:-.06em }
 @keyframes enter { from { opacity:.2; transform:translateY(15px) } to { opacity:1; transform:none } }
 #projects { padding:0 var(--edge); scroll-margin-top:var(--bar) }
 .work-head { display:flex; align-items:baseline; justify-content:space-between; padding:2.3vw 0 1.65vw }
-.work-head h2 { font-size:clamp(2.5rem,5.4vw,8rem); margin-left:-.046em }
+.work-head h1 { font-size:clamp(2.5rem,5.4vw,8rem); margin-left:-.046em }
 .modes { gap:1.45vw }
 .modes button:not([aria-pressed=true]) { color:#646460 }
 .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw var(--gap) }
@@ -242,7 +242,7 @@ html:has(dialog[open]) { overflow:hidden }
   nav a,.modes button { padding:.85em 0 }
   nav a::after,.modes button::after { bottom:.61em }
   .work-head { padding:6vw 0 4vw }
-  .work-head h2 { font-size:clamp(2rem,8vw,3rem) }
+  .work-head h1 { font-size:clamp(2rem,8vw,3rem) }
   .modes { font-size:1rem; gap:4vw }
   .gallery { grid-template-columns:1fr; gap:9.5vw }
   .thumb { margin-bottom:3vw; aspect-ratio:1.12 }
@@ -297,7 +297,7 @@ html:has(dialog[open]) { overflow:hidden }
   nav { gap:2.5vw; font-size:.82rem }
   .brand { font-size:1.1rem }
   .actions { column-gap:.95em; font-size:.85rem }
-  .work-head h2 { font-size:1.8rem }
+  .work-head h1 { font-size:1.8rem }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important }
@@ -305,40 +305,21 @@ html:has(dialog[open]) { overflow:hidden }
 /* Moving image */
 #home,#about,#contact { scroll-margin-top:var(--bar) }
 /* Allow the whole four-line wordmark to breathe at every image size. */
-.tile[data-slug="the-names-we-pass"] .thumb { background:#fff; display:grid; grid-template-rows:minmax(0,1fr); place-items:center }
-.tile[data-slug="the-names-we-pass"] img { width:59%; height:100%; min-height:0; object-fit:contain; padding-block:8% }
-.index .tile[data-slug="the-names-we-pass"] img { width:36%; padding-block:3% }
 [data-project="the-names-we-pass"] .intro img { object-fit:contain; width:100%; height:100%; padding:11% 18% }
 .viewer img[src$="the-names-we-pass.svg"] { background:white; padding:4vh 5vw; width:auto; max-width:100% }
 [data-project="the-names-we-pass"] .brief h1 { font-size:7.45vw }
 .images.episodes { grid-template-columns:repeat(3,minmax(0,1fr)) }
-.film { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); background:#151513; color:var(--paper); margin-inline:0; padding:4vw var(--edge); align-items:center }
-.film-info { padding-right:3vw }
-.film-info h2 { font-size:clamp(2rem,4vw,6rem); margin-left:-.04em; margin-bottom:.55em }
-.film-info p { margin-bottom:1.55em; max-width:35ch }
-.film-info .excerpt { font-size:var(--small); color:#c3c2be }
-.film video { width:100%; max-width:min(36vw,41svh); aspect-ratio:9/16; height:auto; justify-self:center; object-fit:contain; background:#000 }
-.film video::cue { font-size:.9em }
-.film video:focus-visible { outline:2px solid white; outline-offset:3px }
 .tracking video { cursor:auto !important }
 #pointer:not(.action,.view) span { box-shadow:0 0 0 1px rgba(255,255,255,.55) }
 @media (min-width:701px) and (max-width:950px) {
   .index .tile strong { font-size:3.28vw }
-  .tile[data-slug="the-names-we-pass"] strong { font-size:3.23vw }
-  .tile[data-slug="the-names-we-pass"] .kind { max-width:10ch; text-align:right }
   .contact-copy .email { font-size:2.55vw }
 }
 @media (max-width:700px) {
-  .film { display:flex; flex-direction:column; align-items:start; padding-block:8vw; gap:7vw }
-  .film-info { padding:0 }
-  .film video { max-width:min(88vw,42svh); align-self:center }
   .images.episodes { grid-template-columns:1fr 1fr }
   [data-project="the-names-we-pass"] .brief h1 { font-size:14.5vw }
   [data-project="the-names-we-pass"] .intro .art { aspect-ratio:1.12 }
   [data-project="the-names-we-pass"] .intro img { position:absolute; inset:0; padding:10% 18% }
-  .tile[data-slug="the-names-we-pass"] strong { font-size:clamp(1.42rem,6.2vw,2.1rem) }
-  .tile[data-slug="the-names-we-pass"] .kind { max-width:11ch; text-align:right }
-  .index .tile[data-slug="the-names-we-pass"] strong { font-size:clamp(1.05rem,4.35vw,1.58rem) }
   .tile .kind { line-height:1.18 }
   .index .tile { grid-template-rows:1fr 1fr }
   .index .tile strong { align-self:end }
@@ -354,29 +335,12 @@ html:has(dialog[open]) { overflow:hidden }
   #contact .orbit { left:7.8vw }
   .actions { max-width:32vw }
 }
-/* One featured case study, then the smaller design portfolio. */
+/* Separate design catalogue */
 #projects { margin-top:3.6vw }
-.work-head { border-top:1px solid }
-#mast:has(nav a[href="#projects"][aria-current]) + main .work-head { border-color:transparent }
 .gallery:not(.index) { grid-template-columns:repeat(12,minmax(0,1fr)); gap:3.3vw var(--gap) }
 .gallery:not(.index) .tile { grid-column:span 6; min-width:0 }
 .gallery:not(.index) .tile:nth-last-child(-n+3) { grid-column:span 4 }
 .gallery:not(.index) .tile:nth-last-child(-n+3) strong { font-size:clamp(1.3rem,2.15vw,3.4rem) }
-.other-work { grid-column:1/-1; margin:1vw 0 -1.65vw; font-size:clamp(1.65rem,3.15vw,5rem); line-height:1; letter-spacing:-.06em; border-top:1px solid; padding-top:1.6vw }
-.index .other-work,.index .summary,.index .case-link { display:none }
-.gallery:not(.index) .spotlight {
-  grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr auto auto auto auto 1fr; align-items:start; gap:0 var(--gap);
-}
-.gallery:not(.index) .spotlight .thumb { margin:0; aspect-ratio:1.62; grid-area:1/1/-1/2; align-self:stretch; position:relative; height:auto }
-.gallery:not(.index) .spotlight .thumb img { position:absolute; inset:0; height:100%; width:100%; padding:4.7vw 12% }
-.gallery:not(.index) .spotlight strong { grid-area:3/2; font-size:4.75vw; line-height:1; letter-spacing:-.067em; margin:1.5vw 0 1vw -.046em }
-.gallery:not(.index) .spotlight .field { grid-area:2/2; font-weight:600; margin:0 }
-.gallery:not(.index) .spotlight .kind { grid-area:2/2; justify-self:end }
-.gallery:not(.index) .spotlight .summary { grid-area:4/2; max-width:36ch; text-wrap:pretty }
-.gallery:not(.index) .spotlight .case-link { grid-area:5/2 }
-.index .spotlight strong::before { content:""; display:inline-block; width:.28em; aspect-ratio:1; border-radius:50%; background:var(--red); margin-right:.26em; vertical-align:.2em }
-.index .spotlight strong { font-size:clamp(1.7rem,3.5vw,5rem) }
 .brief .results { margin:0 0 1.5em }
 .brief .results dd { font-size:4.45vw }
 [data-project="the-names-we-pass"] .brief h1 { margin-block:2.2vw 1.5vw }
@@ -386,11 +350,8 @@ html:has(dialog[open]) { overflow:hidden }
   .results dt { font-size:.86rem }
   .sequence figcaption { font-size:.88rem }
   .frame-caption { gap:.7em }
-  .gallery:not(.index) .spotlight .thumb { aspect-ratio:auto; min-height:35vw }
-  .gallery:not(.index) .spotlight .thumb img { padding:5vw 19% }
   .gallery:not(.index) .tile:nth-last-child(-n+3) { grid-template-columns:1fr }
   .gallery:not(.index) .tile:nth-last-child(-n+3) .kind { grid-row:4; margin-top:.15em; color:#595956 }
-  .index .spotlight strong { font-size:3.2vw }
   .brief .results dt { font-size:.8rem }
 }
 @media (max-width:700px) {
@@ -410,16 +371,6 @@ html:has(dialog[open]) { overflow:hidden }
   #projects { margin-top:6vw }
   .gallery:not(.index) { display:flex; flex-direction:column; gap:8vw }
   .gallery:not(.index) .tile:nth-last-child(-n+3) strong { font-size:clamp(1.55rem,6.6vw,2.35rem) }
-  .gallery:not(.index) .spotlight { grid-template-columns:1fr auto; grid-template-rows:auto auto auto auto auto; row-gap:3vw }
-  .gallery:not(.index) .spotlight .thumb { grid-area:1/1/2/-1; aspect-ratio:1.32 }
-  .gallery:not(.index) .spotlight .thumb img { padding:10vw 0 }
-  .gallery:not(.index) .spotlight strong { grid-area:3/1/4/-1; font-size:9.1vw; margin-block:0 }
-  .gallery:not(.index) .spotlight .field { grid-area:2/1 }
-  .gallery:not(.index) .spotlight .kind { grid-area:2/2; max-width:none }
-  .gallery:not(.index) .spotlight .summary { grid-area:4/1/5/-1 }
-  .gallery:not(.index) .spotlight .case-link { grid-area:5/1/6/-1; margin-top:0 }
-  .other-work { padding-top:5vw; margin:2vw 0 -3vw }
-  .index .spotlight strong::before { width:.34em; margin-right:.26em }
   [data-project="the-names-we-pass"] .brief h1 { margin-block:5vw }
   .brief .results { order:0; margin-bottom:5vw }
 
@@ -432,4 +383,88 @@ html:has(dialog[open]) { overflow:hidden }
   .reconstructions figure { display:grid; grid-template-columns:40% 1fr; align-items:start; gap:4vw }
   .reconstructions h3 { margin-top:0 }
   .reconstructions p { font-size:clamp(.955rem,3.8vw,1.15rem) }
+}
+
+/* The film selection appears on Home and in the series case study. */
+.cover-links,.series-links { display:flex; flex-wrap:wrap; gap:0 1.55em }
+.films-head,.series-links,.design-link { display:flex; align-items:center; justify-content:space-between }
+.films-head { padding:2.25vw 0 2vw; border-top:1px solid }
+#mast:has(nav a[href="#projects"][aria-current]) + main .films-head { border-color:transparent }
+.films-head h2 { font-size:clamp(3.2rem,6.1vw,10rem); letter-spacing:-.069em; margin:.16em 0 0 -.046em }
+.wordmark img { height:clamp(5rem,8vw,11rem); width:auto }
+.film-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap) }
+.film-card { line-height:1.16 }
+.play-film { display:block; text-align:left; width:100% }
+.poster { position:relative; display:block; overflow:hidden; background:#262421; aspect-ratio:4/5 }
+.poster img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .75s var(--ease) }
+.film-card:first-child .poster img { object-position:50% 12% }
+.poster::after { content:""; position:absolute; inset:65% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.62)) }
+.play-mark { display:flex; align-items:center; position:absolute; z-index:1; bottom:1.05em; left:1.05em; gap:.56em; color:white; letter-spacing:-.01em; font-weight:500; font-size:clamp(.97rem,1.3vw,2.1rem); font-variant-numeric:tabular-nums }
+.play-mark svg { width:.86em; height:auto }
+.film-name { display:block; margin:.38em 0 .11em -.035em; font-size:clamp(1.7rem,2.95vw,5rem); font-weight:700; line-height:1.04; letter-spacing:-.057em }
+.film-card p { font-size:clamp(1rem,1.48vw,2.5rem); letter-spacing:-.027em; text-wrap:pretty }
+.film-card a { display:inline-block; margin-top:.85em; font-size:var(--small); font-weight:500 }
+.series-links { margin:2.4vw 0 0; padding-top:1.25vw; border-top:1px solid; letter-spacing:-.04em; font-weight:500 }
+.design-link { gap:.6em; border-top:2px solid; padding:.48em 0; margin-top:6vw; font-size:clamp(2rem,4.4vw,7.5rem); font-weight:600; line-height:1.06; letter-spacing:-.062em }
+.design-link span:last-child { font-weight:400; transition:transform .3s var(--ease) }
+#graphic-design { padding-inline:var(--edge) }
+#graphic-design .work-head { gap:3vw }
+@media (hover:hover) {
+  .play-film:hover img { transform:scale(1.045) }
+  .design-link:hover span:last-child { color:var(--red); transform:translate(.08em,-.08em) }
+}
+
+/* The screening room keeps the edit and its two working frames together. */
+#screening { overflow:auto; overscroll-behavior:contain; background:#121211 }
+.cinema { min-height:100%; margin-inline:var(--edge); display:grid; grid-template-rows:auto 1fr auto }
+.cinema header,.cinema-nav { display:flex; justify-content:space-between; align-items:center; gap:1em; min-height:3.75rem; font-size:clamp(1rem,1.3vw,1.8rem); font-weight:500 }
+.cinema header { border-bottom:1px solid #494945; position:sticky; top:0; z-index:2; background:#121211 }
+.cinema button { padding:.76em 0 }
+.cinema-body { margin:0 auto; padding:3svh 0; width:min(100%,108svh); display:grid; grid-template-columns:min(41vw,42svh) 1fr; align-items:center; gap:clamp(2rem,6vw,10svh) }
+.player video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:black }
+.player video::cue { font-family:"Helvetica Neue",Arial,sans-serif; font-size:1em; background:rgba(0,0,0,.78) }
+.direction { font-size:clamp(1rem,min(1.4vw,2.28svh),2rem); line-height:1.28; letter-spacing:-.021em }
+#film-meta, .keyframes figcaption,.cinema-nav span { font-size:.86em; color:#c2c1bb; font-variant-numeric:tabular-nums }
+.direction h2 { font-size:clamp(2.3rem,min(4.5vw,7.25svh),7rem); letter-spacing:-.065em; margin:.2em 0 .34em -.04em }
+.direction h3 { font-size:1.36em; letter-spacing:-.042em; line-height:1.06; margin:1.3em 0 .45em }
+.direction p { max-width:42ch; text-wrap:pretty }
+.full-film { font-size:.95em; font-weight:500 }
+.keyframes { margin-top:1.25em }
+.keyframes div { display:flex; align-items:stretch; gap:.5em; height:clamp(8rem,24svh,32rem) }
+.keyframes img { height:100%; max-width:48%; width:auto; object-fit:contain; object-position:left bottom }
+.keyframes figcaption { margin-top:.55em }
+.cinema-nav { border-top:1px solid #494945 }
+#screening .line:hover { text-decoration-color:var(--red) }
+@media (max-width:700px) {
+  .cover-links { column-gap:1.1em }
+  .cover-links .case-link { font-size:clamp(.9rem,4vw,1.14rem) }
+  .films-head { padding:5.2vw 0 }
+  .films-head h2 { font-size:clamp(2.1rem,10vw,4.6rem) }
+  .wordmark img { height:clamp(3.75rem,16vw,6.5rem) }
+  .film-grid { grid-template-columns:1fr; gap:9vw }
+  .film-card { display:grid; grid-template-columns:1fr auto }
+  .play-film { grid-column:1/-1; grid-row:1 }
+  .film-name { font-size:clamp(1.7rem,7.3vw,3rem); max-width:73% }
+  .film-card a { position:relative; grid-column:2; grid-row:1; align-self:end; margin:0; padding:.52em 0; font-size:clamp(.825rem,3.55vw,1.125rem) }
+  .film-card p { grid-column:1/-1; margin-top:.35em; font-size:clamp(1rem,4.15vw,1.5rem) }
+  .series-links { font-size:clamp(.95rem,4vw,1.2rem); margin-top:7vw; padding-top:4.5vw }
+  .design-link { margin-top:14vw; padding-top:.7em; font-size:clamp(1.55rem,7.1vw,3rem) }
+  .cinema header,.cinema-nav { min-height:3.2rem; font-size:.94rem }
+  .cinema-body { display:flex; flex-direction:column; padding:4vw 0 7vw; gap:5vw }
+  .player { width:min(89vw,33svh) }
+  .direction { width:100%; font-size:clamp(1rem,4.25vw,1.3rem) }
+  .direction h2 { font-size:clamp(2.3rem,10.5vw,4.2rem) }
+  .direction h3 { margin-top:1.1em }
+  .keyframes div { height:min(62vw,34svh) }
+}
+#film-meta { max-width:none; text-wrap:balance }
+.film-card .method { margin:.9em 0 .4em; font-size:clamp(1rem,1.3vw,2.1rem); line-height:1.32; max-width:42ch; text-wrap:pretty }
+@media (min-width:951px) and (min-aspect-ratio:3/2) {
+  #selection .poster { aspect-ratio:1/1.035 }
+  #selection .film-card:nth-child(2) .poster img { object-position:50% 20% }
+}
+@media (max-width:700px) {
+  .films-head .role { font-size:clamp(.78rem,3.55vw,1.2rem) }
+  .films-head .role::before { flex-shrink:0 }
+  .film-card .method { margin-top:.7em }
 }

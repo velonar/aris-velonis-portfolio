@@ -2,30 +2,57 @@
 const projects = [
   {
     slug: "the-names-we-pass", name: "The Names We Pass", field: "AI filmmaking", independent: true,
-    byline: "Co-founder, AI film director and editor", format: "Short documentaries for Instagram, Facebook and TikTok",
+    byline: "Co-founder, AI film director and editor", format: "Short documentaries in Greek · YouTube, Instagram, Facebook and TikTok",
     cover: ["the-names-we-pass.svg", "The Names We Pass wordmark in black and blue", 340, 434],
-    summary: "Our series reached 50,000 followers organically in 90 days. See how I used AI to tell the story of the White Tower through two people climbing the same stairs.",
+    channel: "https://www.youtube.com/@TheNamesWePass",
     text: [
-      "We pass the same street signs every day. How often do we stop to ask whose names they carry? That question led us to create a documentary series about the people and events behind familiar places.",
-      "I lead visual production from the first storyboard to the final cut. I use generative AI to reconstruct scenes from real events, drawing on period photographs for the architecture, clothing and faces."
+      "I co-founded The Names We Pass to tell the stories behind street signs and landmarks. A street named after Maria Callas led us to her last years in Paris. A staircase in Thessaloniki led us back to a prison.",
+      "I direct each episode from storyboard to final cut. Photographs and written accounts guide the architecture, clothing and faces. The scenes shown here are AI reconstructions of real places and events."
     ],
-    film: {
-      title: "One staircase, two eras",
-      copy: "The White Tower opens on a prisoner climbing a dark staircase. I cut to a visitor climbing those same steps today. In both shots I kept the camera low and the climber’s hand against the wall. The change from bare feet to trainers tells you how much time has passed before the narrator even names the tower.",
-      link: "https://www.instagram.com/the_names_we_pass/"
-    },
+    films: [
+      {
+        id: "white-tower", title: "The White Tower", youtube: "hrZuXU8Nxa8",
+        duration: "0:10", section: "Opening sequence", poster: "tower-construction.webp",
+        topic: "One staircase, two eras",
+        method: "I built the two climbs as separate shots. I kept the camera behind both figures and followed them upwards, then changed the light, clothes and camera distance. The edit takes us across centuries.",
+        note: "Watch the space around the two figures. I put the camera just behind the prisoner’s bare feet. When a visitor climbs the same stairs in trainers, the frame opens up. By the time we see the horizon, we know what the climb means today.",
+        stills: [
+          ["tower-ascent.webp", "A prisoner’s bare feet on the dark staircase", 840, 1493],
+          ["tower-visitor.webp", "A visitor climbing the lit staircase in trainers", 840, 1493]
+        ]
+      },
+      {
+        id: "maria-callas", title: "Maria Callas", youtube: "5RmrBmtjq1M",
+        duration: "0:14", section: "Closing sequence", poster: "callas-stage.webp",
+        topic: "A private gesture on a public stage",
+        method: "I used portraits from different periods of Callas’s life to guide her likeness. The shape of her brows and the line of her profile help us recognise her as the framing, light and colour change.",
+        note: "At her Paris window, Callas draws a white curtain. On stage, her hand meets red velvet. I repeated the gesture so that when the narrator names her last tragic heroine, we’re already thinking of Maria herself.",
+        stills: [
+          ["callas-window.webp", "Maria Callas looking out between pale curtains in Paris", 840, 1493],
+          ["callas-stage.webp", "Callas in a black dress with one hand on the red stage curtain", 840, 1078]
+        ]
+      },
+      {
+        id: "asyrmatos", title: "Asyrmatos", youtube: "3tH_KD0DUDc",
+        duration: "0:13", section: "Closing sequence", poster: "asyrmatos-boy.webp",
+        topic: "One face in a crowd",
+        method: "For the tavern shot, I asked for a single blink and quiet breathing. I kept the wooden window dividers fixed and the camera inside. A shifting frame or a row of identical smiles would have broken the illusion.",
+        note: "I opened the film with the neighbours pressed against a tavern window. In the closing seconds I return to that image, then cut closer to a boy’s face. Only after we’ve followed his gaze do I show the musicians inside.",
+        stills: [
+          ["asyrmatos-crowd.webp", "Neighbours looking through the panes of a tavern window", 840, 1493],
+          ["asyrmatos-boy.webp", "A boy smiling through the window frame", 840, 1493]
+        ]
+      }
+    ],
     groups: [
       { title: "Reconstructing the White Tower", layout: "episodes reconstructions",
-        body: "I start with the voiceover and sketch out the shots it needs. Historical photographs help me decide what belongs in each frame. These three AI reconstructions show how the story moves from the building of the tower to the view from its roof.",
+        body: "How do you make a building recognisable across centuries? Before I animate a shot, I check the silhouette and the shoreline against reference images. Then I decide which details should change with time.",
         captions: [
-          ["Establish the setting", "I wanted the tower to feel unfinished. Scaffolding breaks up its familiar outline, and the workers at the base give the stonework a human scale."],
-          ["Keep the landmark recognisable", "I keep the proportions of the tower consistent as I change the streets, gardens and traffic around it. Those details place the viewer in a different era."],
-          ["Cut to the narration", "As the narrator mentions the view, I cut from the close framing of the staircase to open water. For the first time, we see what the visitor climbed all those steps to see."]
+          ["Scale", "The scaffolding breaks up the familiar outline. I placed workers at the foot of the tower so the viewer can judge its size."],
+          ["Continuity", "The proportions of the tower stay fixed. Gardens, traffic and the edge of the water tell us we’ve moved forward in time."],
+          ["Point of view", "The voiceover promises a view. I save the open horizon for the moment we reach the roof, after the tight framing of the staircase."]
         ],
-        images: [["tower-construction.webp", "AI reconstruction of the tower under construction beside the sea", 840, 1493], ["tower-gardens.webp", "AI reconstruction of the White Tower overlooking the waterfront gardens", 840, 1493], ["tower-view.webp", "AI reconstruction of a visitor looking out from the tower towards the sea", 840, 1493]] },
-      { title: "Episode covers", layout: "episodes",
-        body: "I placed the white serif titles at the same height on every cover. A face, a monument or a street can fill the frame, while the lettering holds the series together across the grid.",
-        images: [["film-tower.jpg", "The White Tower on the Thessaloniki waterfront", 1080, 1920], ["film-callas.jpg", "Maria Callas in front of red theatre curtains", 1080, 1920], ["film-paris.jpg", "The Champs-Élysées at sunset", 1080, 1920], ["film-poet.jpg", "Nikos Kavvadias at sea", 1080, 1920], ["film-square.jpg", "Amerikis Square in Athens", 1080, 1920], ["film-kapodistrias.jpg", "Ioannis Kapodistrias in a village square", 1080, 1920]] }
+        images: [["tower-construction.webp", "AI reconstruction of the tower under construction beside the sea", 840, 1493], ["tower-gardens.webp", "AI reconstruction of the White Tower overlooking the waterfront gardens", 840, 1493], ["tower-view.webp", "AI reconstruction of a visitor looking out from the tower towards the sea", 840, 1493]] }
     ]
   },
   {

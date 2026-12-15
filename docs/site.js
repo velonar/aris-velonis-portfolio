@@ -11,16 +11,74 @@
   const type = p => p.independent ? "Independent project" : p.client ? "Client project" : "Conceptual project";
   const photo = ([file, alt, width, height], lazy = true) => '<img src="assets/' + file + '" alt="' + alt + '" width="' + width + '" height="' + height + '" ' + (lazy ? 'loading="lazy"' : 'fetchpriority="high"') + '>';
   const slugURL = p => "#projects/" + p.slug;
-  // The opening project is also the first entry in both catalogue layouts.
-  const [feature, ...otherWork] = projects;
+  const [feature, ...designs] = projects;
   function tile(p) {
-    const lead = p === feature;
-    return '<a class="tile' + (lead ? ' spotlight' : '') + '" data-cursor="View" href="' + slugURL(p) + '" data-slug="' + p.slug + '">' +
+    return '<a class="tile" data-cursor="View" href="' + slugURL(p) + '" data-slug="' + p.slug + '">' +
       '<span class="thumb">' + photo(p.cover) + '</span><strong>' + p.name + '</strong>' +
-      '<span class="field">' + p.field + '</span><span class="kind">' + type(p) + '</span>' +
-      (lead ? '<span class="summary">' + p.summary + '</span><span class="case-link">View project <span aria-hidden="true">↗</span></span>' : '') + '</a>';
+      '<span class="field">' + p.field + '</span><span class="kind">' + type(p) + '</span></a>';
   }
-  grid.innerHTML = tile(feature) + '<h3 class="other-work">Other projects</h3>' + otherWork.map(tile).join("");
+  grid.innerHTML = designs.map(tile).join("");
+
+  const {films} = feature;
+  const fullFilm = film => "https://www.youtube.com/shorts/" + film.youtube;
+  const ordinal = n => String(n).padStart(2, "0");
+  function filmSelection(showMethod = false) {
+    return '<div class="film-grid">' + films.map((film, i) =>
+      '<article class="film-card">' +
+      '<button class="play-film" type="button" aria-haspopup="dialog" data-film="' + i + '" data-cursor="Play" aria-label="Play ' + film.title + ' excerpt, ' + film.duration + ' and read the director’s note">' +
+        '<span class="poster"><img src="assets/' + film.poster + '" loading="lazy" alt="">' +
+        '<span class="play-mark"><svg viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M1 1L15 9L1 17Z"/></svg>' + film.duration + '</span></span>' +
+        '<span class="film-name">' + film.title + '</span></button>' +
+        '<p>' + film.topic + '</p>' +
+        (showMethod ? '<p class="method">' + film.method + '</p>' : '') +
+        '<a class="line" href="' + fullFilm(film) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + film.title + ' on YouTube">Full film <span aria-hidden="true">↗</span></a></article>'
+    ).join("") + '</div>';
+  }
+  $("#selection").innerHTML = filmSelection();
+
+  // Load a single short clip after a visitor chooses a film.
+  const screening = $("#screening");
+  const player = $(".player");
+  const closeFilm = $("#screening header button");
+  let filmIndex = 0;
+  function stopFilm() {
+    const clip = player.querySelector("video");
+    if (clip) {
+      clip.pause();
+      clip.removeAttribute("src");
+      clip.load();
+      player.replaceChildren();
+    }
+  }
+  function showFilm(index) {
+    stopFilm();
+    filmIndex = (index + films.length) % films.length;
+    const film = films[filmIndex];
+    $("#film-title").textContent = film.title;
+    $("#film-meta").textContent = film.section + " · " + film.duration + " · Greek audio / English subtitles";
+    $("#note-title").textContent = film.topic;
+    $("#film-note").textContent = film.note;
+    $(".full-film").href = fullFilm(film);
+    $(".keyframes div").innerHTML = film.stills.map(pic => photo(pic, false)).join("");
+    $(".cinema-nav span").textContent = ordinal(filmIndex + 1) + " / " + ordinal(films.length);
+    player.innerHTML = '<video controls playsinline width="720" height="1280" aria-label="' + film.title + ' excerpt" src="assets/' + film.id + '.mp4">' +
+      '<track kind="subtitles" src="assets/' + film.id + '-en.vtt" srclang="en" label="English" default></video>';
+    const clip = player.firstElementChild;
+    clip.textTracks[0].mode = "showing";
+    offCursor();
+    if (!screening.open) screening.showModal();
+    screening.scrollTop = 0;
+    clip.play().catch(() => { /* The visitor can still start playback with the native controls. */ });
+  }
+  document.addEventListener("click", event => {
+    const choice = event.target.closest("[data-film]");
+    if (choice) showFilm(Number(choice.dataset.film));
+  });
+  for (const button of $$(".cinema-nav button")) {
+    button.addEventListener("click", () => showFilm(filmIndex + Number(button.dataset.filmStep)));
+  }
+  closeFilm.onclick = () => screening.close();
+  screening.addEventListener("close", stopFilm);
 
   const sequence = $(".sequence");
   const frames = $(".frames");
@@ -32,8 +90,7 @@
     current = (current + step + pairs.length) % pairs.length;
     const pair = pairs[current];
     pair.hidden = false;
-    const number = n => String(n).padStart(2, "0");
-    $("#frame-count").textContent = number(current + 1) + " / " + number(pairs.length);
+    $("#frame-count").textContent = ordinal(current + 1) + " / " + ordinal(pairs.length);
     $("#frame-label").textContent = pair.dataset.caption;
   }
   for (const arrow of $$(".switches button")) {
@@ -103,16 +160,17 @@
     if (Math.abs(distance) > 60) showPhoto(currentPhoto - Math.sign(distance));
     touchOrigin = null;
   });
-  function filmSection(film) {
-    if (!film) return "";
-    return '<section class="film process"><div class="film-info"><h2>' + film.title + '</h2><p>' + film.copy + '</p>' +
-      '<p class="excerpt">The White Tower · Opening 10 seconds<br>Greek narration with English subtitles</p>' +
-      '<a class="line" href="' + film.link + '" target="_blank" rel="noopener noreferrer">Watch the series on Instagram</a></div>' +
-      '<video controls playsinline preload="none" poster="assets/film-tower.jpg" width="720" height="1280" aria-label="The White Tower, opening sequence">' +
-      '<source src="assets/white-tower.mp4" type="video/mp4"><track kind="subtitles" src="assets/white-tower-en.vtt" srclang="en" label="English" default></video></section>';
-  }
   function makeCase(p) {
-    const next = projects[(projects.indexOf(p) + 1) % projects.length];
+    const isFilm = p === feature;
+    const next = isFilm ? null : designs[(designs.indexOf(p) + 1) % designs.length];
+    const screenings = isFilm ?
+      '<section class="process"><div class="notes"><h2>How I direct AI</h2><p>I approve the still frame first. Then I use Hailuo and OpenArt to direct motion one shot at a time. I keep the cuts in Premiere Pro so I can time a glance or a change of scene to a particular word in the narration.</p></div>' +
+        filmSelection(true) + '</section>' : "";
+    const endLinks = isFilm ?
+      '<a class="line" href="' + p.channel + '" target="_blank" rel="noopener noreferrer">The series on YouTube ↗</a>' +
+      '<a class="continue" href="#contact">Work with me<strong>Contact ↗</strong></a>' :
+      '<a class="line" href="#graphic-design">Graphic design projects</a><a href="' + slugURL(next) +
+      '" class="continue">Next project<strong>' + next.name + '</strong></a>';
     pictures = [];
     function art(pic) {
       const i = pictures.push(pic) - 1;
@@ -131,10 +189,9 @@
       '<h1>' + p.name + '</h1><h2>' + p.byline + '</h2>' +
       (p === feature ? $(".cover .results").outerHTML : "") +
       p.text.map(t => '<p>' + t + '</p>').join("") + '<span class="format">' + p.format + '</span></div>' + art(p.cover) + '</div>' +
-      filmSection(p.film) + p.groups.map(g => '<section class="process"><div class="notes"><h2>' + g.title + '</h2><p>' + g.body + '</p></div>' +
+      screenings + p.groups.map(g => '<section class="process"><div class="notes"><h2>' + g.title + '</h2><p>' + g.body + '</p></div>' +
         '<div class="images ' + g.layout + '">' + g.images.map((pic,i) => plate(g,pic,i)).join("") + '</div></section>').join("") +
-      '<div class="end-links"><a class="line" href="#projects">All projects</a><a href="' + slugURL(next) +
-        '" class="continue">Next project<strong>' + next.name + '</strong></a></div>';
+      '<div class="end-links">' + endLinks + '</div>';
   }
 
   const nav = $$("nav a");
@@ -158,23 +215,21 @@
   function navigate(hash, pop = false, initial = false) {
     let path = hash.replace(/^#\/?/, "");
     const item = projects.find(p => path === "projects/" + p.slug);
-    if (!item && !["home","about","projects","contact"].includes(path)) path = "home";
+    if (!item && !["home","about","projects","graphic-design","contact"].includes(path)) path = "home";
     const view = item ? "detail" : path === "projects" ? "home" : path;
     const smooth = !initial && !pop && visibleView === "home" && view === "home" && !reduce.matches;
     if (viewer.open) viewer.close();
-    detail.querySelector("video")?.pause();
+    if (screening.open) screening.close();
     if (item) makeCase(item);
-    const clip = detail.querySelector("video");
-    if (item?.film && clip?.textTracks.length) clip.textTracks[0].mode = "showing";
     const changed = view !== visibleView;
     visibleView = view;
     $$("main > .view").forEach(el => { el.hidden = el.id !== view; });
     root.classList.toggle("contact", view === "contact");
     $('meta[name=theme-color]').content = view === "contact" ? "#fa3d19" : "#f6f5f1";
     document.title = path === "home" ? homeTitle :
-      (item ? item.name : path[0].toUpperCase() + path.slice(1)) + " — Aris Velonis";
+      (item ? item.name : path === "graphic-design" ? "Graphic design projects" : path[0].toUpperCase() + path.slice(1)) + " — Aris Velonis";
     if (changed || item) resetScene();
-    mark(item ? "projects" : path);
+    mark(item || path === "graphic-design" ? "projects" : path);
     measure();
     const y = pop && Number.isFinite(history.state?.y) ? history.state.y : path === "projects" ? topOfWork : 0;
     window.scrollTo({top:y,behavior:smooth ? "smooth" : "instant"});
@@ -239,7 +294,7 @@
     aimX = aimY = 0;
   }
   function follow(e) {
-    if (e.target.closest("video")) { offCursor(); return; }
+    if (screening.open || e.target.closest("video")) { offCursor(); return; }
     if (e.pointerType === "touch" || !fine.matches || reduce.matches || viewer.open) return;
     const x = e.clientX, y = e.clientY;
     root.classList.add("tracking");

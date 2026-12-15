@@ -47,7 +47,29 @@ for (const [,url] of read('style.css').matchAll(/url\(['"]?([^)'"]+)['"]?\)/g)) 
 const projects = runInNewContext(read('projects.js') + '\nprojects', {}, {timeout: 1000});
 assert.equal(projects[0]?.slug, 'the-names-we-pass', 'The documentary series leads the portfolio');
 assert(index.includes('href="#projects/' + projects[0].slug + '"'), 'Home must link to the featured project');
-assert(projects[0].film && projects[0].summary, 'Featured film or summary missing');
+const [series, ...designs] = projects;
+assert(index.includes('id="graphic-design"') && index.includes('href="#graphic-design"'), 'Missing design catalogue');
+assert(designs.every(project => !project.films && !project.independent));
+assert.equal(series.films.length, 3, 'Expected three selected films');
+assert.equal(new Set(series.films.map(film => film.youtube)).size, series.films.length);
+assert.equal(new Set(series.films.map(film => film.id)).size, series.films.length);
+for (const film of series.films) {
+  assert(/^[a-z0-9-]+$/.test(film.id) && /^[a-zA-Z0-9_-]{11}$/.test(film.youtube));
+  assert(film.method && film.note && film.topic && film.title && film.duration);
+  const clip = 'assets/' + film.id + '.mp4', captions = 'assets/' + film.id + '-en.vtt';
+  local(clip);
+  local(captions);
+  local('assets/' + film.poster);
+  assert.equal(film.stills.length, 2, 'AI keyframes for ' + film.id);
+  for (const [file, alt, width, height] of film.stills) {
+    assert(alt && width > 0 && height > 0);
+    local('assets/' + file);
+  }
+  assert(read(captions).startsWith('WEBVTT') && read(captions).includes(' --> '));
+  const media = readFileSync(join(docs, clip));
+  assert(media.subarray(4,8).toString() === 'ftyp' && media.includes('avc1'), 'Expected H.264 MP4');
+  assert(media.indexOf('moov') > 0 && media.indexOf('moov') < media.indexOf('mdat'), 'MP4 needs fast start');
+}
 const slugs = new Set();
 for (const project of projects) {
   assert(/^[a-z0-9-]+$/.test(project.slug) && !slugs.has(project.slug), 'Invalid or repeated project ' + project.slug);
@@ -69,8 +91,6 @@ const pdf = downloads[0][1];
 assert(inventory.has(pdf), 'Missing PDF download');
 const bytes = readFileSync(join(docs,pdf));
 assert(bytes.subarray(0,5).toString() === '%PDF-' && bytes.subarray(-128).includes('%%EOF'), 'Invalid PDF');
-assert(read('assets/white-tower-en.vtt').startsWith('WEBVTT'));
-assert(readFileSync(join(docs,'assets/white-tower.mp4')).subarray(4,8).toString() === 'ftyp');
 const [file,size] = [...inventory].sort((a,b) => b[1] - a[1])[0];
 const mib = v => (v/1048576).toFixed(2) + ' MiB';
 console.log('PASS', projects.length, 'projects,', inventory.size, 'files,', mib(total));
